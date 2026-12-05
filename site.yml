@@ -6,6 +6,7 @@
     - common
     - docker
     - firewall
+    - tls
     - app
     - duckdns
     # - tls

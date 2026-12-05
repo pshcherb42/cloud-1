@@ -9,3 +9,6 @@ collections:
   # for mount; to keep the swap file active after reboot
   - name: ansible.posix
     version: 2.2.2
+  # for the self-signed certificate
+  - name: community.crypto
+    version: 3.6.0

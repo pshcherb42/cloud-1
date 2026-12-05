@@ -1,0 +1,2 @@
+---
+tls_certs_dir: "{{ app_dir }}/certs"

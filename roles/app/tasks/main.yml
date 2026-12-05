@@ -60,7 +60,7 @@
     service: wpcli
     command: >-
       wp core install
-      --url={{ ('http://' ~ domain) | quote }}
+      --url={{ ('https://' ~ domain) | quote }}
       --title={{ app_wp_title | quote }}
       --admin_user={{ app_wp_admin_user | quote }}
       --admin_password={{ vault_wp_admin_password | quote }}

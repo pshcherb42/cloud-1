@@ -1,0 +1,37 @@
+---
+- name: Python cryptography is installed
+  ansible.builtin.apt:
+    name: python3-cryptography
+    state: present
+
+- name: Certs directory exists
+  ansible.builtin.file:
+    path: "{{ tls_certs_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: TLS private key exists
+  community.crypto.openssl_privatekey:
+    path: "{{ tls_certs_dir }}/privkey.pem"
+    type: ECC
+    curve: secp256r1
+    mode: "0600"
+
+- name: TLS certificate request is generated
+  community.crypto.openssl_csr_pipe:
+    privatekey_path: "{{ tls_certs_dir }}/privkey.pem"
+    common_name: "{{ domain }}"
+    subject_alt_name:
+      - "DNS:{{ domain }}"
+  register: tls_csr
+  changed_when: false
+
+- name: Self-signed certificate exists
+  community.crypto.x509_certificate:
+    path: "{{ tls_certs_dir }}/fullchain.pem"
+    csr_content: "{{ tls_csr.csr }}"
+    privatekey_path: "{{ tls_certs_dir }}/privkey.pem"
+    provider: selfsigned
+    selfsigned_not_after: "+3650d"
+    mode: "0644"
+  notify: Restart nginx
